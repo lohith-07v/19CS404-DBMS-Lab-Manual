@@ -1,5 +1,8 @@
 # Experiment 10: PL/SQL – Triggers
 
+## NAME: Lohith V
+## REGISTER NUMBER: 212225230154
+
 ## AIM
 To write and execute PL/SQL trigger programs for automating actions in response to specific table events like INSERT, UPDATE, or DELETE.
 
@@ -33,6 +36,40 @@ END;
 **Expected Output:**
 - A new entry is added to the `employee_log` table each time a new record is inserted into the `employees` table.
 
+**Code:**
+```sql
+SET SERVEROUTPUT ON;
+
+CREATE TABLE employees (
+    emp_id NUMBER,
+    emp_name VARCHAR2(30),
+    salary NUMBER
+);
+
+CREATE TABLE employee_log (
+    emp_id NUMBER,
+    emp_name VARCHAR2(30),
+    action VARCHAR2(20)
+);
+
+CREATE OR REPLACE TRIGGER log_insert
+AFTER INSERT ON employees
+FOR EACH ROW
+BEGIN
+    INSERT INTO employee_log
+    VALUES (:NEW.emp_id, :NEW.emp_name, 'INSERTED');
+END;
+/
+
+INSERT INTO employees VALUES (1, 'Ravi', 5000);
+
+SELECT * FROM employee_log;
+```
+**output:**
+---
+
+![alt text](image.png)
+
 ---
 
 ## 2. Write a trigger to prevent deletion of records from a sensitive table.
@@ -42,6 +79,32 @@ END;
 
 **Expected Output:**
 - If an attempt is made to delete a record from `sensitive_data`, an error message is raised, e.g., `ERROR: Deletion not allowed on this table.`
+
+**Code:**
+```sql
+SET SERVEROUTPUT ON;
+
+CREATE TABLE sensitive_data (
+    id NUMBER,
+    data VARCHAR2(30)
+);
+
+INSERT INTO sensitive_data VALUES (1, 'Secret');
+
+CREATE OR REPLACE TRIGGER prevent_delete
+BEFORE DELETE ON sensitive_data
+BEGIN
+    RAISE_APPLICATION_ERROR(-20001,
+    'Deletion not allowed on this table.');
+END;
+/
+
+DELETE FROM sensitive_data;
+```
+**output:**
+---
+
+![alt text](image-1.png)
 
 ---
 
@@ -53,6 +116,38 @@ END;
 **Expected Output:**
 - The `last_modified` column in the `products` table is updated automatically to the current date and time when any record is updated.
 
+**Code:**
+```sql
+SET SERVEROUTPUT ON;
+
+CREATE TABLE products (
+    product_id NUMBER,
+    product_name VARCHAR2(30),
+    last_modified TIMESTAMP
+);
+
+INSERT INTO products VALUES (1, 'Laptop', SYSTIMESTAMP);
+
+CREATE OR REPLACE TRIGGER update_time
+BEFORE UPDATE ON products
+FOR EACH ROW
+BEGIN
+    :NEW.last_modified := SYSTIMESTAMP;
+END;
+/
+
+UPDATE products
+SET product_name = 'Mobile'
+WHERE product_id = 1;
+
+SELECT * FROM products;
+```
+
+**output:**
+---
+
+![alt text](image-2.png)
+
 ---
 
 ## 4. Write a trigger to keep track of the number of updates made to a table.
@@ -63,6 +158,42 @@ END;
 **Expected Output:**
 - The `audit_log` table will maintain a count of how many updates have been made to the `customer_orders` table.
 
+**Code:**
+```sql
+SET SERVEROUTPUT ON;
+
+CREATE TABLE customer_orders (
+    order_id NUMBER,
+    amount NUMBER
+);
+
+CREATE TABLE audit_log (
+    update_count NUMBER
+);
+
+INSERT INTO audit_log VALUES (0);
+INSERT INTO customer_orders VALUES (1, 5000);
+
+CREATE OR REPLACE TRIGGER count_updates
+AFTER UPDATE ON customer_orders
+FOR EACH ROW
+BEGIN
+    UPDATE audit_log
+    SET update_count = update_count + 1;
+END;
+/
+
+UPDATE customer_orders
+SET amount = 6000
+WHERE order_id = 1;
+
+SELECT * FROM audit_log;
+```
+**output:**
+---
+
+![alt text](image-3.png)
+
 ---
 
 ## 5. Write a trigger that checks a condition before allowing insertion into a table.
@@ -72,6 +203,36 @@ END;
 
 **Expected Output:**
 - If the inserted salary in the `employees` table is below the condition (e.g., salary < 3000), the insert operation is blocked, and an error message is raised, such as: `ERROR: Salary below minimum threshold.`
+
+**Code:**
+```sql
+SET SERVEROUTPUT ON;
+
+CREATE TABLE employees (
+    emp_id NUMBER,
+    emp_name VARCHAR2(30),
+    salary NUMBER
+);
+
+CREATE OR REPLACE TRIGGER check_salary
+BEFORE INSERT ON employees
+FOR EACH ROW
+BEGIN
+    IF :NEW.salary < 3000 THEN
+        RAISE_APPLICATION_ERROR(-20002,
+        'Salary below minimum threshold.');
+    END IF;
+END;
+/
+
+INSERT INTO employees VALUES (1, 'Ravi', 2000);
+```
+**output:**
+---
+
+![alt text](image-4.png)
+
+---
 
 ## RESULT
 Thus, the PL/SQL trigger programs were written and executed successfully.

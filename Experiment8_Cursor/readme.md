@@ -1,5 +1,8 @@
 # Experiment 8: PL/SQL Cursor Programs
 
+## NAME: Lohith V
+## REGISTER NUMBER: 212225230154
+
 ## AIM
 To write and execute PL/SQL programs using cursors and exception handling to manage runtime errors effectively and display appropriate messages.
 
@@ -79,6 +82,56 @@ END;
 **Output:**  
 The program should display the employee details or an error message.
 
+**Code:**
+```sql
+SET SERVEROUTPUT ON;
+
+CREATE TABLE employees (
+    emp_id NUMBER,
+    emp_name VARCHAR2(30),
+    designation VARCHAR2(30)
+);
+
+INSERT INTO employees VALUES (1, 'Ravi', 'Manager');
+INSERT INTO employees VALUES (2, 'Kumar', 'Developer');
+INSERT INTO employees VALUES (3, 'Arun', 'Tester');
+
+DECLARE
+    CURSOR emp_cur IS
+        SELECT emp_name, designation FROM employees;
+
+    v_name employees.emp_name%TYPE;
+    v_designation employees.designation%TYPE;
+BEGIN
+    OPEN emp_cur;
+
+    LOOP
+        FETCH emp_cur INTO v_name, v_designation;
+        EXIT WHEN emp_cur%NOTFOUND;
+
+        DBMS_OUTPUT.PUT_LINE(v_name || ' - ' || v_designation);
+    END LOOP;
+
+    IF emp_cur%ROWCOUNT = 0 THEN
+        DBMS_OUTPUT.PUT_LINE('No employees found');
+    END IF;
+
+    CLOSE emp_cur;
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('No data found');
+
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+/
+```
+**output:**
+---
+
+![alt text](image.png)
+
 ---
 
 ### **Question 2: Parameterized Cursor with Exception Handling**
@@ -97,6 +150,55 @@ The program should display the employee details or an error message.
 
 **Output:**  
 The program should display the employee details within the specified salary range or an error message if no data is found.
+
+**Code:**
+```sql
+SET SERVEROUTPUT ON;
+
+CREATE TABLE employees (
+    emp_id NUMBER,
+    emp_name VARCHAR2(30),
+    designation VARCHAR2(30),
+    salary NUMBER
+);
+
+INSERT INTO employees VALUES (1, 'Ravi', 'Manager', 50000);
+INSERT INTO employees VALUES (2, 'Kumar', 'Developer', 30000);
+INSERT INTO employees VALUES (3, 'Arun', 'Tester', 20000);
+
+DECLARE
+    CURSOR emp_cur(low_sal NUMBER, high_sal NUMBER) IS
+        SELECT emp_id, emp_name, salary
+        FROM employees
+        WHERE salary BETWEEN low_sal AND high_sal;
+
+    v_count NUMBER := 0;
+BEGIN
+    FOR emp IN emp_cur(20000, 40000)
+    LOOP
+        DBMS_OUTPUT.PUT_LINE(
+            emp.emp_id || ' - ' || emp.emp_name || ' - ' || emp.salary
+        );
+        v_count := v_count + 1;
+    END LOOP;
+
+    IF v_count = 0 THEN
+        RAISE NO_DATA_FOUND;
+    END IF;
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('No employees found in this salary range');
+
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+/
+```
+**output:**
+---
+
+![alt text](image-1.png)
 
 ---
 
@@ -117,6 +219,53 @@ The program should display the employee details within the specified salary rang
 **Output:**  
 The program should display employee names with their department numbers or the appropriate error message if no data is found.
 
+**Code:**
+```sql
+SET SERVEROUTPUT ON;
+
+CREATE TABLE employees (
+    emp_id NUMBER,
+    emp_name VARCHAR2(30),
+    dept_no NUMBER
+);
+
+INSERT INTO employees VALUES (1, 'Ravi', 10);
+INSERT INTO employees VALUES (2, 'Kumar', 20);
+INSERT INTO employees VALUES (3, 'Arun', 30);
+
+DECLARE
+    CURSOR emp_cur IS
+        SELECT emp_name, dept_no FROM employees;
+
+    v_count NUMBER := 0;
+BEGIN
+    FOR emp IN emp_cur
+    LOOP
+        DBMS_OUTPUT.PUT_LINE(
+            emp.emp_name || ' - Department: ' || emp.dept_no
+        );
+
+        v_count := v_count + 1;
+    END LOOP;
+
+    IF v_count = 0 THEN
+        RAISE NO_DATA_FOUND;
+    END IF;
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('No employees found');
+
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+/
+```
+**output:**
+---
+
+![alt text](image-2.png)
+
 ---
 
 ### **Question 4: Cursor with `%ROWTYPE` and Exception Handling**
@@ -136,6 +285,72 @@ The program should display employee names with their department numbers or the a
 **Output:**  
 The program should display employee records or the appropriate error message if no data is found.
 
+**Code:**
+```sql
+SET SERVEROUTPUT ON;
+
+CREATE TABLE employees (
+    emp_id NUMBER,
+    emp_name VARCHAR2(30),
+    designation VARCHAR2(30),
+    salary NUMBER
+);
+
+INSERT INTO employees VALUES (1, 'Ravi', 'Manager', 50000);
+INSERT INTO employees VALUES (2, 'Kumar', 'Developer', 30000);
+INSERT INTO employees VALUES (3, 'Arun', 'Tester', 20000);
+
+DECLARE
+    CURSOR emp_cur IS
+        SELECT * FROM employees;
+
+    emp_record emp_cur%ROWTYPE;
+    v_count NUMBER := 0;
+BEGIN
+    OPEN emp_cur;
+
+    LOOP
+        FETCH emp_cur INTO emp_record;
+        EXIT WHEN emp_cur%NOTFOUND;
+
+        DBMS_OUTPUT.PUT_LINE(
+            emp_record.emp_id || ' - ' ||
+            emp_record.emp_name || ' - ' ||
+            emp_record.designation || ' - ' ||
+            emp_record.salary
+        );
+
+        v_count := v_count + 1;
+    END LOOP;
+
+    CLOSE emp_cur;
+
+    IF v_count = 0 THEN
+        RAISE NO_DATA_FOUND;
+    END IF;
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        IF emp_cur%ISOPEN THEN
+            CLOSE emp_cur;
+        END IF;
+
+        DBMS_OUTPUT.PUT_LINE('No employees found');
+
+    WHEN OTHERS THEN
+        IF emp_cur%ISOPEN THEN
+            CLOSE emp_cur;
+        END IF;
+
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+/
+```
+**output:**
+---
+
+![alt text](image-3.png)
+
 ---
 
 ### **Question 5: Cursor with FOR UPDATE Clause and Exception Handling**
@@ -154,6 +369,65 @@ The program should display employee records or the appropriate error message if 
 
 **Output:**  
 The program should update employee salaries and display a message, or it should display an error message if no data is found.
+
+**Code:**
+```sql
+SET SERVEROUTPUT ON;
+
+CREATE TABLE employees (
+    emp_id NUMBER,
+    emp_name VARCHAR2(30),
+    dept_no NUMBER,
+    salary NUMBER
+);
+
+INSERT INTO employees VALUES (1, 'Ravi', 10, 30000);
+INSERT INTO employees VALUES (2, 'Kumar', 20, 25000);
+INSERT INTO employees VALUES (3, 'Arun', 10, 40000);
+
+DECLARE
+    CURSOR emp_cur IS
+        SELECT * FROM employees
+        WHERE dept_no = 10
+        FOR UPDATE;
+
+    v_count NUMBER := 0;
+BEGIN
+    FOR emp IN emp_cur
+    LOOP
+        UPDATE employees
+        SET salary = salary + 1000
+        WHERE CURRENT OF emp_cur;
+
+        DBMS_OUTPUT.PUT_LINE(
+            emp.emp_name || ' - New Salary: ' || (emp.salary + 1000)
+        );
+
+        v_count := v_count + 1;
+    END LOOP;
+
+    IF v_count = 0 THEN
+        RAISE NO_DATA_FOUND;
+    END IF;
+
+    COMMIT;
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('No employees found in this department');
+
+    WHEN OTHERS THEN
+        ROLLBACK;
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+/
+
+SELECT * FROM employees;
+```
+**output:**
+---
+
+![alt text](image-4.png)
 
 ---
 
