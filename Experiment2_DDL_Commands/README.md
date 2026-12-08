@@ -294,7 +294,7 @@ INSERT INTO Products VALUES(101,'Laptop','Electronics',1500,50);
 
 ![alt text](image-18.png)
 
--- 
+---
 
 ```sql
 CREATE TABLE ProjectAssignments(
