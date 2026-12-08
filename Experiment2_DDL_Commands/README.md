@@ -113,7 +113,7 @@ CREATE TABLE Table_Name (
 ![alt text](image.png)
 
 
--- 
+---
 
 ```sql
 ALTER TABLE customer ADD discount DECIMAL(5,2);
@@ -131,7 +131,7 @@ ALTER TABLE customer ADD discount DECIMAL(5,2);
 
 ![alt text](image-2.png)
 
--- 
+---
 
 ```sql
 CREATE TABLE products(
@@ -154,7 +154,7 @@ CHECK(list_price >= discount AND discount >=0 AND list_price>=0)
 
 ![alt text](image-4.png)
 
--- 
+---
 
 ```sql
 INSERT INTO Customers SELECT * FROM old_customers
@@ -171,7 +171,7 @@ INSERT INTO Customers SELECT * FROM old_customers
 
 ![alt text](image-6.png)
 
--- 
+---
 
 ```sql
 CREATE TABLE item (
@@ -196,7 +196,7 @@ ON DELETE SET NULL
 
 ![alt text](image-8.png)
 
--- 
+---
 ```sql
 INSERT INTO Products (Name, Category, Price, Stock)
 VALUES
@@ -217,7 +217,7 @@ VALUES
 ![alt text](image-10.png)
 
 
---
+---
 
 ```sql
 CREATE TABLE EVENTS(
@@ -238,7 +238,7 @@ EventDate DATE
 
 ![alt text](image-12.png)
 
--- 
+---
 
 ```sql
 CREATE TABLE Invoices(
@@ -260,7 +260,7 @@ Amount REAL CHECK (Amount>0)
 
 ![alt text](image-14.png)
 
--- 
+---
 
 ```sql
 ALTER TABLE customer ADD birth_date timestamp; 
@@ -277,7 +277,7 @@ ALTER TABLE customer ADD birth_date timestamp;
 
 ![alt text](image-16.png)
 
--- 
+---
 
 ```sql
 INSERT INTO Products VALUES(101,'Laptop','Electronics',1500,50);
