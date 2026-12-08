@@ -1,5 +1,8 @@
 # Experiment 4: Aggregate Functions, Group By and Having Clause
 
+## NAME: Lohith V
+## REGISTER NUMBER: 212225230154
+
 ## AIM
 To study and implement aggregate functions, GROUP BY, and HAVING clause with suitable examples.
 
@@ -37,124 +40,214 @@ HAVING condition;
 ```
 
 **Question 1**
---
--- Paste Question 1 here
+---
+
+![alt text](image.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 1
+SELECT
+    Medication,
+    AVG(Dosage) AS AvgDosage
+FROM Prescriptions
+GROUP BY Medication
+ORDER BY Medication;
 ```
 
 **Output:**
 
-![Output1](output.png)
+
+![alt text](image-1.png)
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+
+![alt text](image-2.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 2
+SELECT
+    Frequency,
+    COUNT(*) AS TotalPrescriptions
+FROM Prescriptions
+GROUP BY Frequency
+ORDER BY Frequency;
 ```
 
 **Output:**
 
-![Output2](output.png)
+
+![alt text](image-3.png)
+
 
 **Question 3**
 ---
--- Paste Question 3 here
+
+![alt text](image-4.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 3
+SELECT
+    Specialty,
+    Gender,
+    COUNT(*) AS TotalDoctors
+FROM Doctors
+GROUP BY Specialty, Gender
+ORDER BY Specialty, Gender;
 ```
 
 **Output:**
 
-![Output3](output.png)
+
+![alt text](image-5.png)
+
 
 **Question 4**
 ---
--- Paste Question 4 here
+
+![alt text](image-6.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 4
+SELECT MAX(purch_amt) AS MAXIMUM
+FROM orders;
 ```
 
 **Output:**
 
-![Output4](output.png)
+
+![alt text](image-7.png)
+
 
 **Question 5**
 ---
--- Paste Question 5 here
+
+![alt text](image-8.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 5
+SELECT
+    name,
+    email,
+    LENGTH(email) AS min_email_length
+FROM customer
+ORDER BY LENGTH(email) ASC, id ASC
+LIMIT 1;
 ```
 
 **Output:**
 
-![Output5](output.png)
+
+![alt text](image-9.png)
+
 
 **Question 6**
 ---
--- Paste Question 6 here
+
+![alt text](image-10.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 6
+SELECT SUM(inventory) AS total
+FROM fruits
+WHERE unit = 'LB';
 ```
 
 **Output:**
 
-![Output6](output.png)
+
+![alt text](image-11.png)
+
 
 **Question 7**
 ---
--- Paste Question 7 here
+
+![alt text](image-12.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 7
+SELECT COUNT(*) AS COUNT
+FROM customer;
 ```
 
 **Output:**
 
-![Output7](output.png)
+
+![alt text](image-13.png)
+
 
 **Question 8**
 ---
--- Paste Question 8 here
+
+![alt text](image-14.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 8
+SELECT
+    address,
+    SUM(salary) AS "SUM(salary)"
+FROM customer1
+GROUP BY address
+HAVING SUM(salary) > 2000;
 ```
 
 **Output:**
 
-![Output8](output.png)
+
+![alt text](image-15.png)
+
 
 **Question 9**
 ---
--- Paste Question 9 here
+
+![alt text](image-16.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 9
+SELECT
+    (age / 5) * 5 AS age_group,
+    MIN(age) AS "MIN(age)"
+FROM customer1
+GROUP BY (age / 5) * 5
+HAVING MIN(age) < 25;
 ```
 
 **Output:**
 
-![Output9](output.png)
+
+![alt text](image-17.png)
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+
+![alt text](image-18.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 10
+SELECT
+    age,
+    MIN(income) AS "MIN(income)"
+FROM employee
+GROUP BY age
+HAVING MIN(income) < 400000;
 ```
 
 **Output:**
 
-![Output10](output.png)
+
+![alt text](image-19.png)
 
 
 ## RESULT

@@ -1,5 +1,8 @@
 # Experiment 5: Subqueries and Views
 
+## NAME: Lohith V
+## REGISTER NUMBER: 212225230154
+
 ## AIM
 To study and implement subqueries and views.
 
@@ -37,124 +40,223 @@ DROP VIEW view_name;
 ```
 
 **Question 1**
---
--- Paste Question 1 here
+---
+
+![alt text](image.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 1
+SELECT *
+FROM Employee
+WHERE age < (
+    SELECT AVG(age)
+    FROM Employee
+    WHERE income > 1000000
+);
 ```
 
 **Output:**
 
-![Output1](output.png)
+
+![alt text](image-1.png)
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+
+![alt text](image-2.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 2
+SELECT *
+FROM CUSTOMERS
+WHERE AGE < 30;
 ```
 
 **Output:**
 
-![Output2](output.png)
+
+![alt text](image-3.png)
+
 
 **Question 3**
 ---
--- Paste Question 3 here
+
+![alt text](image-4.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 3
+SELECT *
+FROM Grades g
+WHERE grade = (
+    SELECT MAX(grade)
+    FROM Grades
+    WHERE subject = g.subject
+);
 ```
 
 **Output:**
 
-![Output3](output.png)
+
+![alt text](image-5.png)
+
 
 **Question 4**
 ---
--- Paste Question 4 here
+
+![alt text](image-6.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 4
+SELECT o.ord_no,
+       o.purch_amt,
+       o.ord_date,
+       o.customer_id,
+       o.salesman_id
+FROM orders o
+JOIN salesman s
+ON o.salesman_id = s.salesman_id
+WHERE s.city = 'London';
 ```
 
 **Output:**
 
-![Output4](output.png)
+
+![alt text](image-7.png)
+
 
 **Question 5**
 ---
--- Paste Question 5 here
+
+![alt text](image-8.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 5
+SELECT s.salesman_id, s.name
+FROM salesman s
+JOIN customer c
+ON s.salesman_id = c.salesman_id
+GROUP BY s.salesman_id, s.name
+HAVING COUNT(c.customer_id) > 1;
 ```
 
 **Output:**
 
-![Output5](output.png)
+
+![alt text](image-9.png)
+
 
 **Question 6**
 ---
--- Paste Question 6 here
+
+![alt text](image-10.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 6
+SELECT name
+FROM customer
+WHERE phone IN (
+    SELECT phone
+    FROM customer
+    GROUP BY phone
+    HAVING COUNT(*) = 1
+);
 ```
 
 **Output:**
 
-![Output6](output.png)
+
+![alt text](image-11.png)
+
 
 **Question 7**
 ---
--- Paste Question 7 here
+
+![alt text](image-12.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 7
+SELECT *
+FROM Employee
+WHERE age < (
+    SELECT AVG(age)
+    FROM Employee
+    WHERE income > 250000
+);
 ```
 
 **Output:**
 
-![Output7](output.png)
+
+![alt text](image-13.png)
+
 
 **Question 8**
 ---
--- Paste Question 8 here
+
+![alt text](image-14.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 8
+SELECT DISTINCT commission
+FROM salesman
+WHERE city = 'Paris'
+ORDER BY commission;
 ```
 
 **Output:**
 
-![Output8](output.png)
+
+![alt text](image-15.png)
+
 
 **Question 9**
 ---
--- Paste Question 9 here
+
+![alt text](image-16.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 9
+SELECT department_id, department_name
+FROM departments
+WHERE LENGTH(department_name) > (
+    SELECT AVG(LENGTH(department_name))
+    FROM departments
+);
 ```
 
 **Output:**
 
-![Output9](output.png)
+
+![alt text](image-17.png)
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+
+![alt text](image-18.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 10
+SELECT *
+FROM CUSTOMERS
+WHERE SALARY > 1500;
 ```
 
 **Output:**
 
-![Output10](output.png)
+
+![alt text](image-19.png)
 
 
 ## RESULT

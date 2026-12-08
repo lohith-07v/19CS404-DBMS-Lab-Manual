@@ -1,5 +1,8 @@
 # Experiment 6: Joins
 
+## NAME: Lohith V
+## REGISTER NUMBER: 212225230154
+
 ## AIM
 To study and implement different types of joins.
 
@@ -53,124 +56,225 @@ ON table1.column = table2.column;
 ```
 
 **Question 1**
---
--- Paste Question 1 here
+---
+
+![alt text](image.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 1
+SELECT patients.first_name, surgeries.*
+FROM patients
+INNER JOIN surgeries
+ON patients.patient_id = surgeries.patient_id
+WHERE patients.first_name = 'Alice';
 ```
 
 **Output:**
 
-![Output1](output.png)
+
+![alt text](image-1.png)
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+
+![alt text](image-2.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 2
+SELECT c.cust_name, c.city, c.grade, s.name AS Salesman, s.city
+FROM customer c
+INNER JOIN salesman s
+ON c.salesman_id = s.salesman_id
+ORDER BY c.customer_id ASC;
 ```
 
 **Output:**
 
-![Output2](output.png)
+
+![alt text](image-3.png)
+
 
 **Question 3**
 ---
--- Paste Question 3 here
+
+![alt text](image-4.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 3
+SELECT c.cust_name, c.city, o.ord_no, o.ord_date, o.purch_amt
+FROM customer AS c
+LEFT JOIN orders AS o
+ON c.customer_id = o.customer_id
+WHERE c.city = 'London';
 ```
 
 **Output:**
 
-![Output3](output.png)
+
+![alt text](image-5.png)
+
 
 **Question 4**
 ---
--- Paste Question 4 here
+
+![alt text](image-6.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 4
+SELECT p.first_name
+FROM patients p
+INNER JOIN surgeries s
+ON p.patient_id = s.patient_id
+WHERE s.surgery_date = '2024-01-15';
 ```
 
 **Output:**
 
-![Output4](output.png)
+
+![alt text](image-7.png)
+
 
 **Question 5**
 ---
--- Paste Question 5 here
+
+![alt text](image-9.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 5
+SELECT p.first_name AS patient_name, t.test_name
+FROM patients AS p
+INNER JOIN test_results AS t
+ON p.patient_id = t.patient_id;
 ```
 
 **Output:**
 
-![Output5](output.png)
+
+![alt text](image-10.png)
+
 
 **Question 6**
 ---
--- Paste Question 6 here
+
+![alt text](image-11.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 6
+SELECT c.cust_name AS "Customer Name",
+       c.city,
+       s.name AS "Salesman",
+       s.city,
+       s.commission
+FROM customer c
+INNER JOIN salesman s
+ON c.salesman_id = s.salesman_id
+WHERE c.city <> s.city
+AND s.commission > 0.12;
 ```
 
 **Output:**
 
-![Output6](output.png)
+
+![alt text](image-12.png)
+
 
 **Question 7**
 ---
--- Paste Question 7 here
+
+![alt text](image-13.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 7
+SELECT s.name
+FROM salesman s
+LEFT JOIN customer c
+ON s.salesman_id = c.salesman_id
+WHERE c.city = 'London';
 ```
 
 **Output:**
 
-![Output7](output.png)
+
+![alt text](image-14.png)
+
 
 **Question 8**
 ---
--- Paste Question 8 here
+
+![alt text](image-15.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 8
+SELECT c.cust_name AS "Customer Name",
+       c.city,
+       s.name AS "Salesman",
+       s.commission
+FROM customer c
+INNER JOIN salesman s
+ON c.salesman_id = s.salesman_id
+WHERE s.commission > 0.12;
 ```
 
 **Output:**
 
-![Output8](output.png)
+
+![alt text](image-16.png)
+
 
 **Question 9**
 ---
--- Paste Question 9 here
+
+![alt text](image-17.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 9
+SELECT o.ord_no, o.ord_date, o.purch_amt,
+       c.cust_name AS "Customer Name",
+       c.grade,
+       s.name AS "Salesman",
+       s.commission
+FROM orders o
+INNER JOIN customer c
+ON o.customer_id = c.customer_id
+INNER JOIN salesman s
+ON o.salesman_id = s.salesman_id;
 ```
 
 **Output:**
 
-![Output9](output.png)
+
+![alt text](image-18.png)
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+
+![alt text](image-19.png)
+
+---
 
 ```sql
--- Paste your SQL code below for Question 10
+SELECT s.name
+FROM salesman s
+LEFT JOIN customer c
+ON s.salesman_id = c.salesman_id
+WHERE c.city = 'London';
 ```
 
 **Output:**
 
-![Output10](output.png)
+
+![alt text](image-20.png)
 
 
 ## RESULT
