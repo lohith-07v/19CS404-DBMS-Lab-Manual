@@ -1,5 +1,8 @@
 # Experiment 2: DDL Commands
 
+## NAME:Lohith V
+## REGISTER NUMBER: 212225230154
+
 ## AIM
 To study and implement DDL commands and different types of constraints.
 
@@ -105,123 +108,210 @@ CREATE TABLE Table_Name (
 
 **Question 1**
 --
--- Paste Question 1 here
+
+
+![alt text](image.png)
+
+
+-- 
 
 ```sql
--- Paste your SQL code below for Question 1
+ALTER TABLE customer ADD discount DECIMAL(5,2);
+
 ```
 
 **Output:**
 
-![Output1](output.png)
+
+![alt text](image-1.png)
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+
+![alt text](image-2.png)
+
+-- 
 
 ```sql
--- Paste your SQL code below for Question 2
+CREATE TABLE products(
+product_id INTEGER PRIMARY KEY,
+product_name TEXT NOT NULL,
+list_price DECIMAL(10,2) NOT NULL,
+discount DECIMAL(10,2) DEFAULT 0 NOT NULL,
+CHECK(list_price >= discount AND discount >=0 AND list_price>=0)
+);
 ```
 
 **Output:**
 
-![Output2](output.png)
+
+![alt text](image-3.png)
+
 
 **Question 3**
 ---
--- Paste Question 3 here
+
+![alt text](image-4.png)
+
+-- 
 
 ```sql
--- Paste your SQL code below for Question 3
+INSERT INTO Customers SELECT * FROM old_customers
 ```
 
 **Output:**
 
-![Output3](output.png)
+
+![alt text](image-5.png)
+
 
 **Question 4**
 ---
--- Paste Question 4 here
+
+![alt text](image-6.png)
+
+-- 
 
 ```sql
--- Paste your SQL code below for Question 4
+CREATE TABLE item (
+item_id TEXT PRIMARY KEY,
+item_desc TEXT NOT NULL,
+rate INTERGER NOT NULL,
+icom_id TEXT CHECK (length(icom_id)=4),
+FOREIGN KEY (icom_id) REFERENCES company (com_id)
+ON UPDATE SET NULL
+ON DELETE SET NULL
+);
 ```
 
 **Output:**
 
-![Output4](output.png)
+
+![alt text](image-7.png)
+
 
 **Question 5**
 ---
--- Paste Question 5 here
 
+![alt text](image-8.png)
+
+-- 
 ```sql
--- Paste your SQL code below for Question 5
+INSERT INTO Products (Name, Category, Price, Stock)
+VALUES
+('Smartphone','Electronics',800,150),
+('Headphones','Accessories',200,300);
 ```
 
 **Output:**
 
-![Output5](output.png)
+
+![alt text](image-9.png)
+
 
 **Question 6**
 ---
--- Paste Question 6 here
+
+
+![alt text](image-10.png)
+
+
+--
 
 ```sql
--- Paste your SQL code below for Question 6
+CREATE TABLE EVENTS(
+EventID INTEGER,
+EventName TEXT,
+EventDate DATE
+);
 ```
 
 **Output:**
 
-![Output6](output.png)
+
+![alt text](image-11.png)
+
 
 **Question 7**
 ---
--- Paste Question 7 here
+
+![alt text](image-12.png)
+
+-- 
 
 ```sql
--- Paste your SQL code below for Question 7
+CREATE TABLE Invoices(
+InvoiceID INTEGER PRIMARY KEY,
+InvoiceDate DATE,
+DueDate DATE CHECK (DueDate >InvoiceDate),
+Amount REAL CHECK (Amount>0)
+);
 ```
 
 **Output:**
 
-![Output7](output.png)
+
+![alt text](image-13.png)
+
 
 **Question 8**
 ---
--- Paste Question 8 here
+
+![alt text](image-14.png)
+
+-- 
 
 ```sql
--- Paste your SQL code below for Question 8
+ALTER TABLE customer ADD birth_date timestamp; 
 ```
 
 **Output:**
 
-![Output8](output.png)
+
+![alt text](image-15.png)
+
 
 **Question 9**
 ---
--- Paste Question 9 here
+
+![alt text](image-16.png)
+
+-- 
 
 ```sql
--- Paste your SQL code below for Question 9
+INSERT INTO Products VALUES(101,'Laptop','Electronics',1500,50);
 ```
 
 **Output:**
 
-![Output9](output.png)
+
+![alt text](image-17.png)
+
 
 **Question 10**
 ---
--- Paste Question 10 here
+
+![alt text](image-18.png)
+
+-- 
 
 ```sql
--- Paste your SQL code below for Question 10
+CREATE TABLE ProjectAssignments(
+AssignmentID INTEGER PRIMARY KEY,
+EmployeeID INTEGER,
+ProjectID INTEGER,
+AssignmentDate DATE NOT NULL,
+FOREIGN KEY (EmployeeID) REFERENCES Employees(EmployeeID),
+FOREIGN KEY (ProjectID) REFERENCES Projects(ProjectID)
+);
+-- 
 ```
 
 **Output:**
 
-![Output10](output.png)
+
+![alt text](image-19.png)
 
 
 ## RESULT
